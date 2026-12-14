@@ -1,0 +1,125 @@
+:root {
+  --bg-primary: #0F0B15;
+  --bg-secondary: #1A1625;
+  --bg-elevated: #252033;
+  --bg-highlight: #322A45;
+  --accent: #8A2BE2;
+  --accent-hover: #A560F0;
+  --text-primary: #F8F8F2;
+  --text-secondary: #BFB6D3;
+  --text-muted: #6272A4;
+  --ok: #2ECC71;
+  --warn: #FFB86C;
+  --err: #FF5555;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(138, 43, 226, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo svg {
+  width: 15px;
+  height: 15px;
+}
+
+.btn {
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  background: rgba(138, 43, 226, 0.14);
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: rgba(138, 43, 226, 0.25);
+  border-color: var(--accent-hover);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--bg-highlight);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  border-color: var(--bg-highlight);
+  color: var(--text-secondary);
+}
+
+.btn-warn {
+  background: transparent;
+  color: var(--warn);
+  border: 1px solid var(--warn);
+  font-size: 11.5px;
+}
+
+.btn-warn:hover:not(:disabled) {
+  background: rgba(255, 184, 108, 0.12);
+}
+
+.status {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  word-break: break-word;
+  color: var(--text-secondary);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.warn {
+  color: var(--warn);
+}
+
+.status.err {
+  color: var(--err);
+}

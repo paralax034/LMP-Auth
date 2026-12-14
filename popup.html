@@ -3,215 +3,118 @@
 
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="theme.css">
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     body {
       width: 300px;
-      margin: 0;
       padding: 14px;
-      background: #0c0c14;
-      color: #c8c8d8;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      font-size: 13px;
     }
 
     .header {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
       margin-bottom: 12px;
+      border-bottom: 1px solid var(--bg-highlight);
     }
 
-    .logo {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
-      background: #12121c;
-      border: 1px solid #1e1e2e;
-      border-radius: 6px;
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    .logo svg {
-      width: 16px;
-      height: 16px;
-      stroke: #7aa2f7;
+      gap: 8px;
     }
 
     .wordmark {
-      font-weight: 600;
-      font-size: 15px;
-      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.6px;
     }
 
-    .desc {
-      font-size: 12px;
-      color: #8a8a9e;
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
-
-    /* Server status pill */
-    .server-status {
-      display: flex;
+    .pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #12121c;
-      border: 1px solid #1e1e2e;
-      border-radius: 6px;
-      padding: 6px 10px;
-      margin-bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--bg-highlight);
       font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: #5a5a6e;
+      background: var(--text-muted);
     }
 
-    .dot.ok {
-      background: #4fd6be;
-    }
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--warn); }
 
-    .dot.warn {
-      background: #e0af68;
-    }
-
-    .dot.err {
-      background: #f7768e;
-    }
-
-    .btn {
-      background: #7aa2f7;
-      color: #0c0c14;
-      border: none;
-      border-radius: 6px;
-      padding: 10px;
-      width: 100%;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
-    }
-
-    .btn:hover:not(:disabled) {
-      opacity: 0.88;
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-
-    .btn:disabled {
-      background: #2a2a3e;
-      color: #5a5a6e;
-      cursor: not-allowed;
-    }
-
-    /* Action status */
-    .status {
-      margin-top: 10px;
+    .desc {
       font-size: 12px;
-      line-height: 1.5;
-      min-height: 18px;
-      word-break: break-word;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.45;
     }
 
-    .status.ok {
-      color: #4fd6be;
-    }
-
-    .status.warn {
-      color: #e0af68;
-    }
-
-    .status.err {
-      color: #f7768e;
-    }
-
-    /* Legend */
-    .legend-toggle {
-      background: none;
-      border: none;
-      padding: 0;
-      margin-top: 10px;
-      color: #5a5a8e;
-      font-size: 11px;
-      cursor: pointer;
-      width: 100%;
-      text-align: left;
-    }
-
-    .legend-toggle:hover {
-      color: #7aa2f7;
-    }
-
-    .legend-body {
+    .warn-box {
       display: none;
-      margin-top: 6px;
-      background: #12121c;
-      border: 1px solid #1e1e2e;
+      border: 1px solid var(--warn);
       border-radius: 6px;
       padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: var(--warn);
+      line-height: 1.4;
     }
 
-    .legend-body.open {
-      display: block;
-    }
-
-    .legend-body p {
-      margin: 0 0 4px;
-      font-size: 11px;
-      color: #8a8a9e;
-      line-height: 1.5;
-    }
-
-    .legend-body p:last-child {
-      margin-bottom: 0;
-    }
+    .warn-box.open { display: block; }
+    .btn { width: 100%; }
+    .btn-ghost { margin-top: 6px; padding: 6px 8px; }
+    .btn-warn { margin-top: 8px; padding: 6px 8px; }
   </style>
 </head>
 
 <body>
   <div class="header">
-    <div class="logo">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-      </svg>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 5L16.5 12L6 19V5Z" fill="#8A2BE2" />
+          <path d="M16 12L19 15L16 18" stroke="#A560F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M19.5 12L22.5 15L19.5 18" stroke="#A560F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <span class="wordmark">LMP</span>
     </div>
-    <span class="wordmark">LMP Auth</span>
+
+    <div class="pill">
+      <span class="dot" id="serverDot"></span>
+      <span id="serverText"></span>
+    </div>
   </div>
 
   <div class="desc" id="desc"></div>
 
-  <!-- Pill: is LMP open? -->
-  <div class="server-status">
-    <span class="dot" id="serverDot"></span>
-    <span id="serverText"></span>
+  <div class="warn-box" id="incognitoWarn">
+    <div id="incognitoText"></div>
+    <button class="btn btn-warn" id="openSettingsBtn"></button>
   </div>
 
-  <button class="btn" id="sendBtn"></button>
+  <button class="btn" id="autoBtn"></button>
+  <button class="btn btn-ghost" id="sendBtn"></button>
   <div class="status" id="status"></div>
 
-  <!-- Legend -->
-  <button class="legend-toggle" id="legendToggle"></button>
-  <div class="legend-body" id="legendBody">
-    <p id="lg-checking"></p>
-    <p id="lg-ready"></p>
-    <p id="lg-notfound"></p>
-    <p id="lg-ok"></p>
-    <p id="lg-copied"></p>
-    <p id="lg-nologin"></p>
-  </div>
-
+  <script src="shared.js"></script>
   <script src="popup.js"></script>
 </body>
 

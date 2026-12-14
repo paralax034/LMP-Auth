@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>LMP Auth</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--bg-highlight);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--bg-highlight);
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 5L16.5 12L6 19V5Z" fill="#8A2BE2" />
+          <path d="M16 12L19 15L16 18" stroke="#A560F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M19.5 12L22.5 15L19.5 18" stroke="#A560F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="brand-name">LMP AUTH</div>
+    </div>
+
+    <h1 id="title"></h1>
+    <p id="message"></p>
+    <div class="actions">
+      <button class="btn" id="primaryBtn"></button>
+      <button class="btn btn-secondary" id="secondaryBtn"></button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="fallback.js"></script>
+</body>
+
+</html>
